@@ -1,0 +1,136 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Aegis AI analyst profile (private PII restricted to owner or admin).",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["analyst", "senior_analyst", "admin"] },
+        "organization": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "createdAt", "updatedAt"]
+    },
+    "ScanRecord": {
+      "title": "ScanRecord",
+      "description": "Unified threat detection scan output across phishing, deepfake, audio, and network modules.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "module": { "type": "string", "enum": ["phishing", "deepfake", "audio", "network"] },
+        "targetLabel": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "verdict": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "riskScore": { "type": "number" },
+        "confidence": { "type": "number" },
+        "severity": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "engineMode": { "type": "string", "enum": ["live_heuristic", "ml_service"] },
+        "summary": { "type": "string", "maxLength": 1000 },
+        "indicators": { "type": "array", "description": "Bounded up to 15 indicator strings." },
+        "recommendations": { "type": "array", "description": "Bounded up to 10 recommendation strings." },
+        "details": { "type": "object", "description": "Structured module-specific forensic metrics." },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "module", "targetLabel", "verdict", "riskScore", "confidence", "severity", "engineMode", "summary", "indicators", "recommendations", "createdAt"]
+    },
+    "Incident": {
+      "title": "Incident",
+      "description": "Correlated security incident linked to one or more detection scans.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "description": { "type": "string", "maxLength": 1500 },
+        "severity": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "status": { "type": "string", "enum": ["open", "investigating", "contained", "resolved", "closed"] },
+        "riskScore": { "type": "number" },
+        "relatedScanIds": { "type": "array", "description": "Bounded up to 20 scan IDs." },
+        "modules": { "type": "array", "description": "Bounded up to 4 module names." },
+        "assignee": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "description", "severity", "status", "riskScore", "relatedScanIds", "modules", "createdAt", "updatedAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Exportable executive or forensic report generated from stored scans and incidents.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "reportType": { "type": "string", "enum": ["executive", "incident", "forensic", "compliance"] },
+        "contentMarkdown": { "type": "string", "minLength": 1, "maxLength": 12000 },
+        "scanCount": { "type": "number" },
+        "incidentCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "title", "reportType", "contentMarkdown", "scanCount", "incidentCount", "createdAt"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Immutable analyst action audit log.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "resourceType": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "resourceId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "action", "resourceType", "summary", "createdAt"]
+    },
+    "AnalystSettings": {
+      "title": "AnalystSettings",
+      "description": "Configurable unified risk scoring weights and correlation thresholds per user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "weights": { "type": "object" },
+        "correlationWindowHours": { "type": "number" },
+        "autoIncidentThreshold": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "weights", "correlationWindowHours", "autoIncidentThreshold", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profiles isolated to the owner or verified admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Trusted admin lookup documents (read-only from clients)."
+    },
+    "/scans/{scanId}": {
+      "schema": { "$ref": "#/entities/ScanRecord" },
+      "description": "Unified detection scans scoped strictly by ownerId."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/Incident" },
+      "description": "Correlated security incidents scoped strictly by ownerId."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/Report" },
+      "description": "Generated threat intelligence reports scoped strictly by ownerId."
+    },
+    "/auditLogs/{logId}": {
+      "schema": { "$ref": "#/entities/AuditLog" },
+      "description": "Append-only analyst audit logs scoped strictly by ownerId."
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/AnalystSettings" },
+      "description": "Per-user configurable risk weights and thresholds."
+    }
+  }
+}

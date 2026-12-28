@@ -1,0 +1,21 @@
+services:
+  aegis-web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - ML_SERVICE_URL=http://aegis-ml:8000
+    depends_on:
+      - aegis-ml
+
+  aegis-ml:
+    image: python:3.11-slim
+    working_dir: /app
+    volumes:
+      - ./backend:/app/backend
+      - ./ai_models:/app/ai_models
+    command: bash -c "pip install -r backend/requirements.txt && uvicorn backend.app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"

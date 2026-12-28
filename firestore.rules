@@ -1,0 +1,248 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'syedijlalhaiderfatmi@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(ownerId) {
+      return isSignedIn() && request.auth.uid == ownerId;
+    }
+
+    function isValidString(val, minLen, maxLen) {
+      return val is string && val.size() >= minLen && val.size() <= maxLen;
+    }
+
+    function isValidOptionalString(data, key, maxLen) {
+      return !(key in data) || (data[key] is string && data[key].size() <= maxLen);
+    }
+
+    function isValidStringArray(arr, maxLen) {
+      return arr is list && arr.size() <= maxLen && (arr.size() == 0 || (arr[0] is string && arr[0].size() <= 300));
+    }
+
+    function isValidUserProfileCreate(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'organization', 'createdAt', 'updatedAt'])
+        && data.uid == request.auth.uid
+        && data.uid == userId
+        && isValidId(data.uid)
+        && isValidString(data.displayName, 1, 100)
+        && isValidString(data.email, 3, 200)
+        && data.role == 'analyst'
+        && isValidOptionalString(data, 'organization', 120)
+        && data.createdAt == request.time
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserProfileUpdate(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'email', 'role', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['uid', 'displayName', 'email', 'role', 'organization', 'createdAt', 'updatedAt'])
+        && data.uid == userId
+        && isValidString(data.displayName, 1, 100)
+        && isValidString(data.email, 3, 200)
+        && data.role in ['analyst', 'senior_analyst', 'admin']
+        && isValidOptionalString(data, 'organization', 120)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidScan(data, scanId) {
+      return data.keys().hasAll(['id', 'ownerId', 'module', 'targetLabel', 'verdict', 'riskScore', 'confidence', 'severity', 'engineMode', 'summary', 'indicators', 'recommendations', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'module', 'targetLabel', 'verdict', 'riskScore', 'confidence', 'severity', 'engineMode', 'summary', 'indicators', 'recommendations', 'details', 'createdAt'])
+        && data.id == scanId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.module in ['phishing', 'deepfake', 'audio', 'network']
+        && isValidString(data.targetLabel, 1, 300)
+        && isValidString(data.verdict, 1, 80)
+        && data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100
+        && data.confidence is number && data.confidence >= 0 && data.confidence <= 100
+        && data.severity in ['Low', 'Medium', 'High', 'Critical']
+        && data.engineMode in ['live_heuristic', 'ml_service']
+        && isValidString(data.summary, 0, 1000)
+        && isValidStringArray(data.indicators, 15)
+        && isValidStringArray(data.recommendations, 10)
+        && (!('details' in data) || (data.details is map && data.details.size() <= 40))
+        && data.createdAt is timestamp;
+    }
+
+    function isValidIncident(data, incidentId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'description', 'severity', 'status', 'riskScore', 'relatedScanIds', 'modules', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'description', 'severity', 'status', 'riskScore', 'relatedScanIds', 'modules', 'assignee', 'notes', 'createdAt', 'updatedAt'])
+        && data.id == incidentId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && isValidString(data.title, 1, 180)
+        && isValidString(data.description, 0, 1500)
+        && data.severity in ['Low', 'Medium', 'High', 'Critical']
+        && data.status in ['open', 'investigating', 'contained', 'resolved', 'closed']
+        && data.riskScore is number && data.riskScore >= 0 && data.riskScore <= 100
+        && isValidStringArray(data.relatedScanIds, 20)
+        && isValidStringArray(data.modules, 4)
+        && isValidOptionalString(data, 'assignee', 120)
+        && isValidOptionalString(data, 'notes', 2000)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidReport(data, reportId) {
+      return data.keys().hasAll(['id', 'ownerId', 'title', 'reportType', 'contentMarkdown', 'scanCount', 'incidentCount', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'title', 'reportType', 'contentMarkdown', 'scanCount', 'incidentCount', 'createdAt'])
+        && data.id == reportId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && isValidString(data.title, 1, 180)
+        && data.reportType in ['executive', 'incident', 'forensic', 'compliance']
+        && isValidString(data.contentMarkdown, 1, 12000)
+        && data.scanCount is number && data.scanCount >= 0 && data.scanCount <= 100000
+        && data.incidentCount is number && data.incidentCount >= 0 && data.incidentCount <= 100000
+        && data.createdAt == request.time;
+    }
+
+    function isValidAuditLog(data, logId) {
+      return data.keys().hasAll(['id', 'ownerId', 'action', 'resourceType', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['id', 'ownerId', 'action', 'resourceType', 'resourceId', 'summary', 'createdAt'])
+        && data.id == logId
+        && isValidId(data.id)
+        && isValidId(data.ownerId)
+        && data.ownerId == request.auth.uid
+        && isValidString(data.action, 1, 80)
+        && isValidString(data.resourceType, 1, 60)
+        && isValidOptionalString(data, 'resourceId', 128)
+        && isValidString(data.summary, 1, 400)
+        && data.createdAt == request.time;
+    }
+
+    function isValidSettings(data, userId) {
+      return data.keys().hasAll(['ownerId', 'weights', 'correlationWindowHours', 'autoIncidentThreshold', 'updatedAt'])
+        && data.keys().hasOnly(['ownerId', 'weights', 'correlationWindowHours', 'autoIncidentThreshold', 'updatedAt'])
+        && data.ownerId == userId
+        && isValidId(data.ownerId)
+        && data.weights is map
+        && data.weights.keys().hasAll(['phishing', 'deepfake', 'audio', 'network'])
+        && data.weights.keys().hasOnly(['phishing', 'deepfake', 'audio', 'network'])
+        && data.weights.phishing is number && data.weights.phishing >= 0 && data.weights.phishing <= 100
+        && data.weights.deepfake is number && data.weights.deepfake >= 0 && data.weights.deepfake <= 100
+        && data.weights.audio is number && data.weights.audio >= 0 && data.weights.audio <= 100
+        && data.weights.network is number && data.weights.network >= 0 && data.weights.network <= 100
+        && data.correlationWindowHours is number && data.correlationWindowHours >= 1 && data.correlationWindowHours <= 720
+        && data.autoIncidentThreshold is number && data.autoIncidentThreshold >= 10 && data.autoIncidentThreshold <= 100
+        && data.updatedAt == request.time;
+    }
+
+    // Trusted admin lookup documents (read-only to owner/admin; managed out-of-band)
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list, write: if false;
+    }
+
+    // Private user profiles (PII isolated)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isVerified() && isValidId(userId) && isValidUserProfileCreate(incoming(), userId);
+      allow update: if isVerified() && isValidId(userId) && isValidUserProfileUpdate(incoming(), userId) && (
+        isAdmin() || (
+          isOwner(userId) &&
+          incoming().uid == existing().uid &&
+          incoming().role == existing().role &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'organization', 'updatedAt'])
+        )
+      );
+      allow delete: if false;
+    }
+
+    // Unified detection scans
+    match /scans/{scanId} {
+      allow get: if isValidId(scanId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(scanId) && isValidScan(incoming(), scanId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(scanId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Correlated security incidents
+    match /incidents/{incidentId} {
+      allow get: if isValidId(incidentId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(incidentId) && isValidIncident(incoming(), incidentId)
+        && incoming().ownerId == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerified() && isValidId(incidentId) && isValidIncident(incoming(), incidentId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          isAdmin() || (
+            existing().ownerId == request.auth.uid &&
+            existing().status != 'closed' && (
+              incoming().diff(existing()).affectedKeys().hasOnly(['status', 'notes', 'assignee', 'updatedAt']) ||
+              incoming().diff(existing()).affectedKeys().hasOnly(['relatedScanIds', 'modules', 'riskScore', 'severity', 'updatedAt'])
+            )
+          )
+        );
+      allow delete: if isVerified() && isValidId(incidentId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Exportable reports
+    match /reports/{reportId} {
+      allow get: if isValidId(reportId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(reportId) && isValidReport(incoming(), reportId)
+        && incoming().ownerId == request.auth.uid;
+      allow update: if false;
+      allow delete: if isVerified() && isValidId(reportId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    // Append-only audit logs
+    match /auditLogs/{logId} {
+      allow get: if isValidId(logId) && isSignedIn() && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isSignedIn() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() && isValidId(logId) && isValidAuditLog(incoming(), logId);
+      allow update, delete: if false;
+    }
+
+    // Configurable unified risk settings per analyst
+    match /settings/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if false;
+      allow create: if isVerified() && isValidId(userId) && isOwner(userId) && isValidSettings(incoming(), userId);
+      allow update: if isVerified() && isValidId(userId) && isOwner(userId) && isValidSettings(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().diff(existing()).affectedKeys().hasOnly(['weights', 'correlationWindowHours', 'autoIncidentThreshold', 'updatedAt']);
+      allow delete: if false;
+    }
+  }
+}

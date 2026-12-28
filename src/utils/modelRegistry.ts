@@ -1,0 +1,68 @@
+import type { ModelMeta } from '../types/aegis.ts';
+
+export const MODEL_REGISTRY: ModelMeta[] = [
+  {
+    module: 'phishing',
+    liveEngineName: 'Deterministic Lexical, Entropy & NLP Heuristic Engine',
+    liveEngineStatus: 'active_heuristic',
+    companionArchitecture: 'Random Forest · XGBoost · Logistic Regression (scikit-learn)',
+    datasets: ['PhishTank', 'OpenPhish', 'URLhaus'],
+    licenseNote: 'Feed-specific terms; URLhaus Community API free under fair use.',
+    trainingStatus: 'Awaiting offline dataset execution (see ai_models/phishing/train.py)',
+    evaluationMetrics: {
+      accuracy: 'Not yet run',
+      precision: 'Not yet run',
+      recall: 'Not yet run',
+      f1: 'Not yet run',
+      rocAuc: 'Not yet run',
+    },
+  },
+  {
+    module: 'deepfake',
+    liveEngineName: 'Pixel Noise Residual, 8x8 ELA Proxy & Header Metadata Forensics',
+    liveEngineStatus: 'active_heuristic',
+    companionArchitecture: 'EfficientNet-B0 + ViT Hybrid (PyTorch / Hugging Face)',
+    datasets: ['FaceForensics++', 'DFDC', 'Celeb-DF', 'DeepfakeBench'],
+    licenseNote: 'Non-commercial academic licenses (registration required for FF++).',
+    trainingStatus: 'Awaiting offline GPU training run (see ai_models/deepfake/train.py)',
+    evaluationMetrics: {
+      accuracy: 'Not yet run',
+      precision: 'Not yet run',
+      recall: 'Not yet run',
+      f1: 'Not yet run',
+      rocAuc: 'Not yet run',
+    },
+  },
+  {
+    module: 'audio',
+    liveEngineName: 'STFT Spectrogram, MFCC Band Summary & Vocoder Artifact DSP',
+    liveEngineStatus: 'active_heuristic',
+    companionArchitecture: 'wav2vec 2.0 / XLSR Anti-Spoofing (PyTorch / librosa)',
+    datasets: ['ASVspoof 2021 (ODC-By)', 'WaveFake (CC BY-SA 4.0)'],
+    licenseNote: 'ODC-By (ASVspoof 2021 Zenodo) & CC BY-SA 4.0 (WaveFake).',
+    trainingStatus: 'Awaiting offline training run (see ai_models/audio/train.py)',
+    evaluationMetrics: {
+      accuracy: 'Not yet run',
+      precision: 'Not yet run',
+      recall: 'Not yet run',
+      f1: 'Not yet run',
+      rocAuc: 'Not yet run',
+    },
+  },
+  {
+    module: 'network',
+    liveEngineName: 'Offline CSV Flow & Binary libpcap Parser + Z-Score Anomaly Detector',
+    liveEngineStatus: 'active_heuristic',
+    companionArchitecture: 'Isolation Forest · XGBoost · Scapy/Zeek Pipeline',
+    datasets: ['CIC-IDS2017', 'CSE-CIC-IDS2018', 'UNSW-NB15'],
+    licenseNote: 'CIC free w/ citation; UNSW-NB15 strictly academic non-commercial.',
+    trainingStatus: 'Awaiting offline benchmark run (see ai_models/network/train.py)',
+    evaluationMetrics: {
+      accuracy: 'Not yet run',
+      precision: 'Not yet run',
+      recall: 'Not yet run',
+      f1: 'Not yet run',
+      rocAuc: 'Not yet run',
+    },
+  },
+];
