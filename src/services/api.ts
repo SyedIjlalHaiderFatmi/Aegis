@@ -1,4 +1,10 @@
-import type { Incident, ScanRecord } from '../types/aegis.ts';
+import type {
+  HostNetworkTelemetry,
+  Incident,
+  LiveMonitorSummary,
+  LiveTrafficEvent,
+  ScanRecord,
+} from '../types/aegis.ts';
 
 export interface AssistantApiResponse {
   answer: string;
@@ -47,6 +53,38 @@ export async function analyzeNetworkCsvViaServer(payload: {
     throw new Error(err.error || `Network analysis failed (${res.status})`);
   }
   return res.json();
+}
+
+export async function fetchLiveTrafficSnapshot(): Promise<{
+  events: LiveTrafficEvent[];
+  summary: LiveMonitorSummary;
+  hostTelemetry: HostNetworkTelemetry;
+  liveIngestEnabled: boolean;
+}> {
+  const res = await fetch('/api/v1/network/live-snapshot');
+  if (!res.ok) {
+    throw new Error(`Unable to fetch live traffic snapshot (${res.status})`);
+  }
+  return res.json();
+}
+
+export async function clearLiveTrafficBuffer(): Promise<void> {
+  const res = await fetch('/api/v1/network/live-clear', { method: 'POST' });
+  if (!res.ok) {
+    throw new Error(`Unable to clear live traffic buffer (${res.status})`);
+  }
+}
+
+/**
+ * Sends three harmless real HTTP requests directly to this server so analysts can verify
+ * the live telemetry middleware and anomaly rules end-to-end without simulated data.
+ */
+export async function runSafeLiveSelfProbe(): Promise<void> {
+  await Promise.allSettled([
+    fetch('/api/v1/health'),
+    fetch('/.env.aegis-self-test'),
+    fetch('/api/v1/models?check=safe_probe'),
+  ]);
 }
 
 export async function askAegisAssistant(payload: {

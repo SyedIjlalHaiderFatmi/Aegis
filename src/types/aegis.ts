@@ -243,3 +243,79 @@ export interface ModelMeta {
     rocAuc: string;
   };
 }
+
+export type LiveTrafficSource = 'http_server' | 'host_nic' | 'nic_agent';
+
+export interface HostInterfaceStats {
+  iface: string;
+  rxBytes: number;
+  rxPackets: number;
+  rxErrors: number;
+  rxDrops: number;
+  txBytes: number;
+  txPackets: number;
+  txErrors: number;
+  txDrops: number;
+  rxBytesPerSec: number;
+  txBytesPerSec: number;
+  rxPacketsPerSec: number;
+  txPacketsPerSec: number;
+}
+
+export interface HostSocketSummary {
+  key: string;
+  protocol: 'TCP' | 'UDP';
+  state: string;
+  localPort: number;
+  remoteIpMasked: string;
+  remotePort: number;
+  flagged: boolean;
+  anomalyFlags: string[];
+}
+
+export interface HostNetworkTelemetry {
+  available: boolean;
+  rawCaptureSupported: boolean;
+  captureMode: 'proc_net' | 'unavailable';
+  capturedAt: string;
+  interfaces: HostInterfaceStats[];
+  activeSockets: HostSocketSummary[];
+  stateCounts: Record<string, number>;
+  totalRxBytesPerSec: number;
+  totalTxBytesPerSec: number;
+  totalPacketsPerSec: number;
+}
+
+export interface LiveTrafficEvent {
+  id: string;
+  timestamp: string;
+  source: LiveTrafficSource;
+  method: string;
+  path: string;
+  protocol: string;
+  statusCode: number;
+  latencyMs: number;
+  bytes: number;
+  clientIpMasked: string;
+  userAgentFamily: string;
+  dstPort?: number;
+  anomalyScore: number;
+  severity: SeverityLevel;
+  flags: string[];
+}
+
+export interface LiveMonitorSummary {
+  totalEvents: number;
+  flaggedEvents: number;
+  avgLatencyMs: number;
+  totalBytes: number;
+  requestsPerMinute: number;
+  riskScore: number;
+  severity: SeverityLevel;
+  detectedPatterns: string[];
+  httpCount: number;
+  hostNicCount: number;
+  nicAgentCount: number;
+  statusCounts: { ok: number; clientError: number; serverError: number };
+  timelineBuckets: Array<{ bucket: string; total: number; flagged: number }>;
+}
