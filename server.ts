@@ -96,6 +96,22 @@ app.get('/api/v1/models', (_req, res) => {
   res.json({ models: MODEL_REGISTRY });
 });
 
+// Downloadable project documentation PDF
+app.get('/docs/Aegis-AI-Project-Guide.pdf', (_req, res) => {
+  const candidates = [
+    path.resolve(process.cwd(), 'public/docs/Aegis-AI-Project-Guide.pdf'),
+    path.resolve(process.cwd(), 'dist/docs/Aegis-AI-Project-Guide.pdf'),
+  ];
+  const found = candidates.find((p) => fs.existsSync(p));
+  if (!found) {
+    res.status(404).json({ error: 'PDF guide not found.' });
+    return;
+  }
+  res.setHeader('Content-Type', 'application/pdf');
+  res.setHeader('Content-Disposition', 'inline; filename="Aegis-AI-Project-Guide.pdf"');
+  res.sendFile(found);
+});
+
 // Module 1: Phishing analysis (deterministic, NEVER fetches submitted URLs)
 app.post('/api/v1/phishing/analyze', rateLimit(40), (req, res) => {
   const parsed = PhishingSchema.safeParse(req.body);

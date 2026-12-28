@@ -1,0 +1,1357 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Aegis AI — Complete Project Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 13mm 14mm 15mm 14mm;
+      @bottom-left {
+        content: "Aegis AI — Complete Project Guide";
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+        font-size: 7.5pt;
+        color: #64748b;
+      }
+    }
+    @page :first {
+      margin: 0;
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9pt;
+      line-height: 1.42;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Cover Page */
+    .cover {
+      width: 210mm;
+      height: 296mm;
+      background: linear-gradient(155deg, #070d1b 0%, #0f1b36 55%, #13254a 100%);
+      color: #f8fafc;
+      padding: 28mm 22mm 22mm 22mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      page-break-after: always;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cover::before {
+      content: "";
+      position: absolute;
+      top: -60mm;
+      right: -50mm;
+      width: 170mm;
+      height: 170mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, 0.25) 0%, rgba(37, 99, 235, 0) 70%);
+    }
+
+    .cover::after {
+      content: "";
+      position: absolute;
+      bottom: -45mm;
+      left: -40mm;
+      width: 140mm;
+      height: 140mm;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.16) 0%, rgba(14, 165, 233, 0) 72%);
+    }
+
+    .cover-top, .cover-mid, .cover-bottom {
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14mm;
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: rgba(37, 99, 235, 0.22);
+      border: 1px solid rgba(96, 165, 250, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand-text {
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #e2e8f0;
+    }
+
+    .doc-kicker {
+      font-size: 9pt;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .cover h1 {
+      font-size: 36pt;
+      line-height: 1.1;
+      font-weight: 800;
+      margin: 0 0 14px 0;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .cover .subtitle {
+      font-size: 14pt;
+      line-height: 1.45;
+      color: #cbd5e1;
+      max-width: 145mm;
+      margin: 0 0 22px 0;
+      font-weight: 400;
+    }
+
+    .cover-rule {
+      width: 56px;
+      height: 3px;
+      background: #3b82f6;
+      border-radius: 2px;
+      margin: 18px 0 24px 0;
+    }
+
+    .cover-lead {
+      font-size: 10.5pt;
+      line-height: 1.65;
+      color: #94a3b8;
+      max-width: 142mm;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .cover-stat {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .cover-stat .val {
+      font-size: 16pt;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 2px;
+    }
+
+    .cover-stat .lbl {
+      font-size: 8.2pt;
+      color: #94a3b8;
+      line-height: 1.3;
+    }
+
+    .cover-bottom {
+      border-top: 1px solid rgba(148, 163, 184, 0.22);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      font-size: 8.5pt;
+      color: #94a3b8;
+    }
+
+    .cover-bottom strong {
+      color: #e2e8f0;
+      display: block;
+      margin-bottom: 2px;
+      font-size: 9pt;
+    }
+
+    /* Section Headings */
+    h2.section-title {
+      font-size: 14.8pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 0 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 2px solid #2563eb;
+      letter-spacing: -0.01em;
+    }
+
+    .section-num {
+      color: #2563eb;
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: block;
+      margin-bottom: 1px;
+    }
+
+    h3 {
+      font-size: 10.4pt;
+      font-weight: 700;
+      color: #1e293b;
+      margin: 9px 0 3px 0;
+    }
+
+    h4 {
+      font-size: 9.4pt;
+      font-weight: 700;
+      color: #334155;
+      margin: 7px 0 3px 0;
+    }
+
+    p {
+      margin: 0 0 5px 0;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin: 3px 0 6px 0;
+      padding-left: 17px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 2.5px;
+    }
+
+    code {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 8.4pt;
+      background: #f1f5f9;
+      color: #0f172a;
+      padding: 1px 4px;
+      border-radius: 3px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .avoid-break {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    /* Callout boxes */
+    .callout {
+      background: #f8fafc;
+      border-left: 3.5px solid #2563eb;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 0 7px 7px 0;
+      padding: 9px 12px;
+      margin: 9px 0;
+      break-inside: avoid;
+    }
+
+    .callout.warn {
+      background: #fffbeb;
+      border-left-color: #d97706;
+      border-color: #fde68a;
+      border-left-width: 3.5px;
+    }
+
+    .callout.green {
+      background: #f0fdf4;
+      border-left-color: #16a34a;
+      border-color: #bbf7d0;
+      border-left-width: 3.5px;
+    }
+
+    .callout-title {
+      font-size: 8.8pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #1e40af;
+      margin-bottom: 3px;
+    }
+
+    .callout.warn .callout-title { color: #b45309; }
+    .callout.green .callout-title { color: #15803d; }
+
+    .callout p {
+      margin: 0;
+      font-size: 9.2pt;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0 8px 0;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      break-inside: auto;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    th {
+      background: #0f172a;
+      color: #f8fafc;
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5px 6px;
+      border: 1px solid #0f172a;
+    }
+
+    td {
+      padding: 3.5px 6px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    tbody tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    /* Cards Grid */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 8px 0;
+    }
+
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      padding: 10px 12px;
+      break-inside: avoid;
+    }
+
+    .card h4 {
+      margin: 0 0 4px 0;
+      color: #0f172a;
+      font-size: 9.4pt;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 8.8pt;
+      color: #475569;
+    }
+
+    /* Formula Block */
+    .formula-box {
+      background: #0f172a;
+      color: #e2e8f0;
+      font-family: "SFMono-Regular", Consolas, Menlo, monospace;
+      font-size: 8.6pt;
+      padding: 9px 12px;
+      border-radius: 7px;
+      margin: 8px 0;
+      line-height: 1.55;
+      break-inside: avoid;
+    }
+
+    .formula-box span.kw { color: #60a5fa; font-weight: 600; }
+    .formula-box span.num { color: #34d399; }
+    .formula-box span.cm { color: #94a3b8; }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .b-crit { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
+    .b-high { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
+    .b-med  { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+    .b-low  { background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0; }
+    .b-blue { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
+
+    /* TOC */
+    .toc-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dotted #cbd5e1;
+      padding: 2.5px 0;
+      font-size: 8.7pt;
+    }
+    .toc-row strong { color: #0f172a; }
+    .toc-row span { color: #64748b; }
+
+    /* SVG diagram container */
+    .diagram-wrap {
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #f8fafc;
+      padding: 10px;
+      margin: 10px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+    .diagram-caption {
+      font-size: 8.2pt;
+      color: #64748b;
+      margin-top: 5px;
+      font-style: italic;
+    }
+
+    /* Footer note on last page */
+    .q-card {
+      border: 1px solid #cbd5e1;
+      border-left: 3.5px solid #0f172a;
+      border-radius: 0 7px 7px 0;
+      padding: 8px 11px;
+      margin-bottom: 8px;
+      background: #ffffff;
+      break-inside: avoid;
+    }
+    .q-card .q {
+      font-weight: 700;
+      color: #0f172a;
+      font-size: 9.5pt;
+      margin-bottom: 3px;
+    }
+    .q-card .a {
+      color: #334155;
+      font-size: 8.9pt;
+      margin: 0;
+    }
+    .muted-small {
+      font-size: 8.2pt;
+      color: #64748b;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== COVER PAGE ==================== -->
+  <section class="cover">
+    <div class="cover-top">
+      <div class="brand-mark">
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <span class="brand-text">Aegis AI</span>
+      </div>
+    </div>
+
+    <div class="cover-mid">
+      <div class="doc-kicker">Project Documentation &amp; Technical Walkthrough</div>
+      <h1>Aegis AI</h1>
+      <p class="subtitle">Intelligent Cybersecurity, Threat Detection &amp; Digital Trust Platform</p>
+      <div class="cover-rule"></div>
+      <p class="cover-lead">
+        A plain-language and technical guide explaining <strong>what Aegis AI does</strong>,
+        <strong>how each detection engine works under the hood</strong>, how threats are correlated
+        into a unified risk score, how the free-tier Gemini security assistant stays grounded in real data,
+        and how the project is structured for academic evaluation and future machine-learning expansion.
+      </p>
+
+      <div class="cover-grid">
+        <div class="cover-stat">
+          <div class="val">5 Modules</div>
+          <div class="lbl">Phishing, Deepfake, Audio, Network &amp; Threat Intel</div>
+        </div>
+        <div class="cover-stat">
+          <div class="val">Free Tier</div>
+          <div class="lbl">Firebase Auth/Firestore &amp; Gemini Helium Assistant</div>
+        </div>
+        <div class="cover-stat">
+          <div class="val">Safe by Design</div>
+          <div class="lbl">Zero link fetching, local memory parsing &amp; server keys</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cover-bottom">
+      <div>
+        <strong>Document Scope</strong>
+        System Overview · Algorithms · Architecture · Security · Viva Q&amp;A
+      </div>
+      <div style="text-align:right;">
+        <strong>Platform Stack</strong>
+        React · TypeScript · Express · Firestore · Gemini Helium
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: OVERVIEW ==================== -->
+  <section>
+    <span class="section-num">Section 01</span>
+    <h2 class="section-title">What Aegis AI Does (In Plain English)</h2>
+
+    <p>
+      Modern cyberattacks rarely use just one trick. An attacker might send a <strong>phishing email</strong>
+      with a fake login link, follow it up with an <strong>AI-cloned voice message</strong> or manipulated
+      <strong>deepfake video</strong> impersonating an executive, and then scan or probe the target&rsquo;s
+      <strong>network traffic</strong> after someone clicks.
+    </p>
+    <p>
+      Normally, a student or small security team would need four or five separate tools to inspect those threats.
+      <strong>Aegis AI</strong> brings them all into <strong>one centralized platform</strong>. You submit a suspicious
+      item—a link or email, an image or video, an audio clip, or an offline network capture—and Aegis AI analyzes it
+      safely, gives you a <strong>0–100 risk score</strong>, explains the exact warning signs it found, connects
+      related alerts across modules, and lets you manage incidents and generate reports in one place.
+    </p>
+
+    <div class="callout">
+      <div class="callout-title">Core Design Principle — Real Detection Separate From AI Chat</div>
+      <p>
+        Aegis AI intentionally keeps its <strong>detection engines</strong> (math, lexical rules, pixel forensics,
+        audio signal processing, and network flow statistics) <strong>completely separate</strong> from the Gemini
+        language model. Gemini never guesses whether a URL or photo is malicious on its own—it only explains,
+        correlates, and prioritizes mitigations based on the structured results already produced by the analyzers.
+      </p>
+    </div>
+
+    <h3>At a Glance: All Core Modules</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:20%;">Module</th>
+          <th style="width:22%;">What You Submit</th>
+          <th style="width:36%;">How It Analyzes It (Live Runtime)</th>
+          <th style="width:22%;">Optional ML Companion</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Phishing &amp; URLs</strong></td>
+          <td>URL, email body, Sender / Reply-To headers, attachment names</td>
+          <td>Static lexical checks, Shannon entropy, brand typosquat edit distance, urgency &amp; credential cues (never opens link)</td>
+          <td>Random Forest, XGBoost, Logistic Regression (<code>ai_models/phishing</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>2. Deepfake Media</strong></td>
+          <td>PNG, JPEG, WebP image or MP4/WebM video</td>
+          <td>Frame extraction, 8&times;8 block compression proxy (ELA), Laplacian noise residual, RGB correlation, header metadata scan</td>
+          <td>PyTorch EfficientNet-ViT / ViT (FaceForensics++, Celeb-DF)</td>
+        </tr>
+        <tr>
+          <td><strong>3. Audio Authenticity</strong></td>
+          <td>WAV, MP3, OGG, M4A, or WebM audio clip</td>
+          <td>STFT spectrogram, waveform peaks, MFCC band energy summary, 4 kHz vocoder cutoff ratio, spectral flatness &amp; stability</td>
+          <td>PyTorch wav2vec 2.0 / XLSR (ASVspoof 2021, WaveFake)</td>
+        </tr>
+        <tr>
+          <td><strong>4. Network Security</strong></td>
+          <td>Offline flow CSV or binary libpcap (<code>.pcap</code>) file</td>
+          <td>4-tuple flow aggregation, SYN-flood ratio, port-scan tracking, Z-score traffic spikes, C2/admin port detection</td>
+          <td>CIC-IDS2017 / UNSW-NB15 RF &amp; Isolation Forest (<code>ai_models/network</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>5. Threat Intel &amp; Risk</strong></td>
+          <td>Automatic from all saved scans &amp; incidents</td>
+          <td>Weighted peak+mean composite risk score, 72-hour cross-modal correlation clusters, incident workflow, reports &amp; audit logs</td>
+          <td>Integrated directly in app runtime</td>
+        </tr>
+        <tr>
+          <td><strong>AI Security Assistant</strong></td>
+          <td>Natural-language analyst questions</td>
+          <td>Server-side free-tier <strong>Gemini Helium</strong> model grounded strictly in stored scan/incident JSON; returns structured JSON</td>
+          <td>N/A (language explanation layer only)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Quick Guide Contents</h3>
+    <div class="avoid-break">
+      <div class="toc-row"><strong>Section 01 — What Aegis AI Does</strong><span>Plain-language overview &amp; module summary</span></div>
+      <div class="toc-row"><strong>Section 02 — System Architecture &amp; Data Flow</strong><span>How frontend, backend, database &amp; AI connect</span></div>
+      <div class="toc-row"><strong>Section 03 — Module 1: Phishing &amp; Malicious URLs</strong><span>Static lexical analysis &amp; brand spoofing checks</span></div>
+      <div class="toc-row"><strong>Section 04 — Module 2: Deepfake Image &amp; Video Forensics</strong><span>Pixel residuals, ELA proxy &amp; metadata inspection</span></div>
+      <div class="toc-row"><strong>Section 05 — Module 3: Audio Authenticity Detection</strong><span>Spectrograms, MFCCs &amp; vocoder artifacts</span></div>
+      <div class="toc-row"><strong>Section 06 — Module 4: Network Intrusion &amp; Anomaly Detection</strong><span>Offline CSV/PCAP parsing &amp; attack rules</span></div>
+      <div class="toc-row"><strong>Section 07 — Module 5: Unified Risk, Correlation &amp; Incidents</strong><span>Math formulas, clusters &amp; lifecycle</span></div>
+      <div class="toc-row"><strong>Section 08 — Grounded AI Assistant (Gemini Helium)</strong><span>High-thinking structured explanations</span></div>
+      <div class="toc-row"><strong>Section 09 — Security, Storage, Companion ML &amp; Limitations</strong><span>Privacy rules, Firestore schema &amp; repo map</span></div>
+      <div class="toc-row"><strong>Section 10 — Viva &amp; Presentation Quick Q&amp;A</strong><span>Defensible answers to examiner questions</span></div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: ARCHITECTURE ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 02</span>
+    <h2 class="section-title">System Architecture &amp; How Everything Connects</h2>
+
+    <p>
+      Aegis AI is built as a modular full-stack web application running inside a single Node.js server
+      (<code>server.ts</code>) that serves both the React + TypeScript interface and the REST API routes
+      (<code>/api/v1/*</code>). Persistent cloud storage uses <strong>Firebase Authentication</strong> (Google Sign-In)
+      and <strong>Cloud Firestore</strong> on the free tier. Users who want to explore without signing in can use
+      <strong>Lab Preview</strong> mode, which stores session data locally in memory.
+    </p>
+
+    <div class="diagram-wrap">
+      <svg width="100%" viewBox="0 0 740 280" xmlns="http://www.w3.org/2000/svg" style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;">
+        <!-- Background lanes -->
+        <rect x="10" y="10" width="215" height="260" rx="10" fill="#eff6ff" stroke="#bfdbfe" stroke-width="1.2"/>
+        <text x="117" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#1e40af">BROWSER (REACT + VITE)</text>
+
+        <rect x="255" y="10" width="225" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+        <text x="367" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#334155">EXPRESS API (server.ts)</text>
+
+        <rect x="510" y="10" width="220" height="260" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1.2"/>
+        <text x="620" y="30" text-anchor="middle" font-size="10" font-weight="700" fill="#15803d">CLOUD &amp; OPTIONAL ML</text>
+
+        <!-- Browser boxes -->
+        <rect x="28" y="48" width="180" height="44" rx="6" fill="#0f172a"/>
+        <text x="118" y="67" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">13-Page Security Dashboard</text>
+        <text x="118" y="81" text-anchor="middle" font-size="8.2" fill="#94a3b8">Phishing · Media · Audio · Network</text>
+
+        <rect x="28" y="108" width="180" height="44" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="118" y="126" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">In-Browser Forensics &amp; DSP</text>
+        <text x="118" y="140" text-anchor="middle" font-size="8" fill="#475569">Image canvas · Audio STFT · PCAP</text>
+
+        <rect x="28" y="168" width="180" height="44" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+        <text x="118" y="186" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">Risk &amp; Correlation Engine</text>
+        <text x="118" y="200" text-anchor="middle" font-size="8" fill="#475569">Weighted score · 72h clusters</text>
+
+        <rect x="28" y="226" width="180" height="32" rx="6" fill="#dbeafe" stroke="#60a5fa"/>
+        <text x="118" y="246" text-anchor="middle" font-size="8.5" font-weight="700" fill="#1e3a8a">Auth or Local Lab Preview</text>
+
+        <!-- Express boxes -->
+        <rect x="275" y="48" width="185" height="44" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="367" y="66" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">Validation &amp; Security Layer</text>
+        <text x="367" y="80" text-anchor="middle" font-size="8" fill="#475569">Zod schemas · Rate limit · nosniff</text>
+
+        <rect x="275" y="108" width="185" height="44" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+        <text x="367" y="126" text-anchor="middle" font-size="9.2" font-weight="700" fill="#0f172a">/phishing/analyze &amp; /network</text>
+        <text x="367" y="140" text-anchor="middle" font-size="8" fill="#475569">Static URL · Flow CSV analyzer</text>
+
+        <rect x="275" y="168" width="185" height="44" rx="6" fill="#1d4ed8"/>
+        <text x="367" y="186" text-anchor="middle" font-size="9.2" font-weight="700" fill="#ffffff">/api/v1/assistant/chat</text>
+        <text x="367" y="200" text-anchor="middle" font-size="8" fill="#bfdbfe">Server-side GEMINI_API_KEY only</text>
+
+        <rect x="275" y="226" width="185" height="32" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/>
+        <text x="367" y="246" text-anchor="middle" font-size="8.5" font-weight="600" fill="#334155">/health &amp; /api/v1/models</text>
+
+        <!-- Cloud boxes -->
+        <rect x="528" y="48" width="184" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+        <text x="620" y="69" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Firebase Google Auth</text>
+        <text x="620" y="83" text-anchor="middle" font-size="8" fill="#475569">Verified email + per-user UID</text>
+
+        <rect x="528" y="114" width="184" height="52" rx="6" fill="#ffffff" stroke="#86efac"/>
+        <text x="620" y="135" text-anchor="middle" font-size="9.5" font-weight="700" fill="#14532d">Cloud Firestore Database</text>
+        <text x="620" y="149" text-anchor="middle" font-size="8" fill="#475569">Strict ownerId security rules</text>
+
+        <rect x="528" y="180" width="184" height="36" rx="6" fill="#0f172a"/>
+        <text x="620" y="196" text-anchor="middle" font-size="9" font-weight="700" fill="#60a5fa">Gemini Helium API</text>
+        <text x="620" y="208" text-anchor="middle" font-size="7.6" fill="#cbd5e1">Free tier · High thinking · JSON</text>
+
+        <rect x="528" y="226" width="184" height="32" rx="6" fill="#fef3c7" stroke="#fcd34d" stroke-dasharray="4 2"/>
+        <text x="620" y="246" text-anchor="middle" font-size="8.2" font-weight="600" fill="#92400e">Optional FastAPI ML (Docker)</text>
+
+        <!-- Arrows -->
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="#475569"/>
+          </marker>
+        </defs>
+        <line x1="208" y1="70" x2="273" y2="70" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="208" y1="130" x2="273" y2="130" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="208" y1="190" x2="273" y2="190" stroke="#475569" stroke-width="1.4" marker-end="url(#arr)"/>
+        <line x1="460" y1="190" x2="526" y2="196" stroke="#1d4ed8" stroke-width="1.5" marker-end="url(#arr)"/>
+        <line x1="460" y1="242" x2="526" y2="242" stroke="#b45309" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+        <path d="M 208 242 L 238 242 L 238 219 L 496 219 L 496 140 L 526 140" fill="none" stroke="#16a34a" stroke-width="1.3" stroke-dasharray="3 2" marker-end="url(#arr)"/>
+      </svg>
+      <div class="diagram-caption">Figure 1 — High-level system architecture separating detection engines, cloud persistence, and the Gemini Helium assistant.</div>
+    </div>
+
+    <h3>Step-by-Step: What Happens Every Time You Run a Scan</h3>
+    <ol>
+      <li><strong>Input &amp; Safety Validation:</strong> The app validates file type, file size, and text limits before processing. Suspicious links are <em>never</em> fetched or opened, and uploaded files are <em>never</em> executed.</li>
+      <li><strong>Specialized Module Analysis:</strong> The input is routed to its dedicated engine—phishing lexical engine, deepfake pixel forensics, audio DSP spectrogram analyzer, or offline network CSV/PCAP parser.</li>
+      <li><strong>Normalized <code>ScanRecord</code> Output:</strong> Every engine returns the same standard object shape containing: risk score (<code>0–100</code>), confidence (<code>0–100</code>), severity (<code>Low / Medium / High / Critical</code>), plain-English summary, exact indicator list, recommended actions, and structured forensic metadata.</li>
+      <li><strong>Unified Risk &amp; Correlation Update:</strong> Module 5 immediately recalculates your overall platform risk score and checks whether this scan connects with other recent high-risk scans inside your correlation window (default 72 hours).</li>
+      <li><strong>Storage &amp; Audit Trail:</strong> If signed in with Google, the record saves to your private Cloud Firestore workspace (scoped by <code>ownerId</code>) with an append-only audit log entry. In Lab Preview mode, it stays in browser session memory.</li>
+      <li><strong>Optional AI Explanation &amp; Incident Creation:</strong> You can escalate any scan into a tracked incident, export a Markdown report, or click <em>Explain with AI assistant</em> to ask Gemini Helium for a prioritized defensive breakdown grounded strictly in your stored data.</li>
+    </ol>
+
+    <div class="two-col">
+      <div class="card">
+        <h4>Why One Standard <code>ScanRecord</code> Shape?</h4>
+        <p>
+          Because Phishing, Deepfake, Audio, and Network all output the same record structure, the Dashboard,
+          Threat Intelligence correlator, Analytics charts, Scan History, Reports generator, and AI Assistant
+          work seamlessly across every threat type without special-case hacks.
+        </p>
+      </div>
+      <div class="card">
+        <h4>About <code>ML_SERVICE_URL</code></h4>
+        <p>
+          You do <strong>not</strong> need <code>ML_SERVICE_URL</code> to run the app. It is strictly an optional
+          endpoint for attaching the companion Python FastAPI server (<code>backend/app/main.py</code>) later
+          if you self-host PyTorch/scikit-learn models in Docker.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: PHISHING ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 03</span>
+    <h2 class="section-title">Module 1: Phishing &amp; Malicious URL Detection</h2>
+
+    <p>
+      <strong>Goal:</strong> Spot fake websites, brand impersonation links, credential-harvesting emails, and
+      dangerous attachments <em>without ever clicking, fetching, or resolving the suspicious URL</em>.
+      This engine lives in <code>src/utils/phishingEngine.ts</code> and runs both in the browser and through
+      <code>POST /api/v1/phishing/analyze</code>.
+    </p>
+
+    <h3>How It Scores a URL &amp; Email</h3>
+    <p>
+      When you paste a link (and optional email text, sender/reply-to headers, or attachment filenames),
+      the engine first <strong>defangs</strong> the URL for safe display (for example turning
+      <code>https://evil.xyz</code> into <code>hxxps://evil[.]xyz</code>) so nobody can accidentally click it.
+      Then it extracts numerical and lexical features and adds transparent risk points for every suspicious cue:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%;">Signal / Technique</th>
+          <th style="width:45%;">What It Detects &amp; Why Attackers Use It</th>
+          <th style="width:14%;">Weight</th>
+          <th style="width:14%;">Category</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Raw IP / Numeric Host</strong></td>
+          <td>URL uses <code>198.51.100.5</code>, hex, or decimal integers instead of a real domain name to bypass blocklists and hide ownership.</td>
+          <td>+34 pts</td>
+          <td>Obfuscation</td>
+        </tr>
+        <tr>
+          <td><strong>Exact Brand Abuse</strong></td>
+          <td>Embeds a major brand (e.g., PayPal, Microsoft, Google, Apple, Binance, Chase, DocuSign) inside an unofficial domain like <code>paypal-verify.xyz</code>.</td>
+          <td>+32 pts</td>
+          <td>Impersonation</td>
+        </tr>
+        <tr>
+          <td><strong>Typosquat / Homoglyphs</strong></td>
+          <td>Normalizes look-alike characters (<code>0→o</code>, <code>1→l</code>, <code>3→e</code>, <code>5→s</code>, <code>rn→m</code>, <code>vv→w</code>) and runs <strong>Levenshtein edit distance</strong> (&le; 2) to catch <code>paypa1</code> or <code>rnicrosoft</code>.</td>
+          <td>+25 pts</td>
+          <td>Impersonation</td>
+        </tr>
+        <tr>
+          <td><strong>&ldquo;@&rdquo; Symbol Masking</strong></td>
+          <td>Browsers ignore everything before <code>@</code> in a URL, letting attackers trick readers into seeing a trusted site before the real host.</td>
+          <td>+28 pts</td>
+          <td>Obfuscation</td>
+        </tr>
+        <tr>
+          <td><strong>Punycode (<code>xn--</code>)</strong></td>
+          <td>Internationalized domain encoding used for visual look-alike character attacks (homograph attacks).</td>
+          <td>+26 pts</td>
+          <td>Obfuscation</td>
+        </tr>
+        <tr>
+          <td><strong>High-Risk / Elevated TLD</strong></td>
+          <td>Checks disposable, heavily abused TLDs (<code>.zip</code>, <code>.xyz</code>, <code>.tk</code>, <code>.top</code>, <code>.click</code>, <code>.icu</code>, etc.) vs. elevated TLDs (<code>.info</code>, <code>.online</code>, <code>.shop</code>).</td>
+          <td>+18 / +9 pts</td>
+          <td>Domain Risk</td>
+        </tr>
+        <tr>
+          <td><strong>Subdomain Depth &amp; Length</strong></td>
+          <td>3+ subdomains (e.g., <code>login.paypal.com.attacker.xyz</code>), long URLs (&ge; 75 / 110 chars), multiple hyphens, or nested <code>//</code> redirects.</td>
+          <td>+6 to +15 pts</td>
+          <td>Structure</td>
+        </tr>
+        <tr>
+          <td><strong>HTTP / URL Shorteners</strong></td>
+          <td>Missing HTTPS transport encryption (+12) or link shorteners like <code>bit.ly</code> / <code>tinyurl.com</code> concealing the destination (+14).</td>
+          <td>+12 / +14 pts</td>
+          <td>Transport</td>
+        </tr>
+        <tr>
+          <td><strong>Shannon Entropy</strong></td>
+          <td>Measures character randomness in the domain and path. High randomness often signals auto-generated throwaway domains or tracking tokens.</td>
+          <td>Feature</td>
+          <td>Statistical</td>
+        </tr>
+        <tr>
+          <td><strong>Email Urgency &amp; Credentials</strong></td>
+          <td>Scans message text for pressure tactics (<em>&ldquo;within 24 hours&rdquo;</em>, <em>&ldquo;account suspended&rdquo;</em>, <em>&ldquo;wire transfer&rdquo;</em>) and credential requests (password, CVV, OTP, seed phrase).</td>
+          <td>Composite</td>
+          <td>NLP / Social</td>
+        </tr>
+        <tr>
+          <td><strong>Reply-To &amp; Attachments</strong></td>
+          <td>Flags mismatched Sender vs. Reply-To domains and dangerous attachment extensions (<code>.exe</code>, <code>.scr</code>, <code>.ps1</code>, <code>.js</code>, <code>.hta</code>, <code>.iso</code>, <code>.html</code>, <code>.zip</code>).</td>
+          <td>Escalates</td>
+          <td>Header / File</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout green">
+      <div class="callout-title">Safety Guarantee</div>
+      <p>
+        Neither the browser nor the Express server ever sends an HTTP request or DNS lookup to a submitted URL.
+        Because all checks run purely on the text string and headers, analysts cannot trigger drive-by downloads,
+        tracking pixels, or attacker alerting while scanning.
+      </p>
+    </div>
+
+    <p class="muted-small">
+      <strong>Companion ML Script:</strong> <code>ai_models/phishing/train.py</code> provides an offline training pipeline
+      for comparing Random Forest, XGBoost, and Logistic Regression classifiers on verified public feeds such as PhishTank,
+      OpenPhish, and URLhaus (metrics are reported honestly as &ldquo;Not yet run&rdquo; until trained locally).
+    </p>
+  </section>
+
+  <!-- ==================== SECTION 4: DEEPFAKE ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 04</span>
+    <h2 class="section-title">Module 2: Deepfake Image &amp; Video Forensics</h2>
+
+    <p>
+      <strong>Goal:</strong> Inspect uploaded images (<code>PNG / JPEG / WebP</code>, max 12 MB) and videos
+      (<code>MP4 / WebM</code>, max 40 MB) for visual and metadata anomalies that suggest splicing, heavy
+      post-processing, or AI synthesis. Files are decoded <strong>locally in browser memory</strong> using
+      HTML5 Canvas—they are never uploaded to third-party servers or executed.
+    </p>
+
+    <h3>How the Pixel &amp; Metadata Analyzer Works (<code>src/utils/deepfakeEngine.ts</code>)</h3>
+    <p>
+      For images, the analyzer reads the raw RGBA pixel buffer of the frame. For videos, the UI extracts multiple
+      sampled frames along the timeline so you can inspect frame-by-frame anomaly variations. Each frame is scored
+      using <strong>four deterministic forensic measurements</strong> plus a <strong>binary header metadata scan</strong>:
+    </p>
+
+    <div class="two-col">
+      <div class="card">
+        <h4>1. Laplacian Noise Residual</h4>
+        <p>
+          Converts RGB pixels to luminance (<code>0.299R + 0.587G + 0.114B</code>) and applies a 4-neighbor
+          Laplacian filter to measure high-frequency micro-texture. Real camera sensors produce subtle, consistent
+          grain. Over-smoothed AI outputs often have unusually low residuals (<code>&lt; 5.5</code>, +22 pts), while
+          heavy sharpening/noise artifacts spike above <code>40</code> (+14 pts).
+        </p>
+      </div>
+      <div class="card">
+        <h4>2. 8&times;8 Block Compression Proxy (ELA)</h4>
+        <p>
+          JPEG and video codecs compress images in 8&times;8 pixel blocks. Comparing intensity jumps <em>across</em>
+          block edges against <em>inside</em> blocks estimates compression inconsistency. High variance across the
+          frame (<code>&gt; 18</code>, +22 pts) indicates regions that may have been pasted, spliced, or re-saved at
+          different quality levels.
+        </p>
+      </div>
+      <div class="card">
+        <h4>3. Mid-Tone Smoothness Ratio</h4>
+        <p>
+          Measures what percentage of mid-tone pixels (luminance 45–220) have almost zero texture variation
+          (Laplacian <code>&lt; 4.5</code>). GAN and diffusion face-blending often produces unnaturally smooth skin
+          or backgrounds; ratios above <code>62%</code> add +18 risk points.
+        </p>
+      </div>
+      <div class="card">
+        <h4>4. RGB Inter-Channel Correlation</h4>
+        <p>
+          Computes the Pearson correlation between Red and Green channels across sampled pixels. Natural lighting
+          creates balanced correlation; extreme decoupling (<code>&lt; 0.42</code>) or artificial flatness
+          (<code>&gt; 0.992</code>) adds +10 risk points.
+        </p>
+      </div>
+    </div>
+
+    <h3>5. Binary Header Metadata Scan (First 256 KB)</h3>
+    <p>
+      Separately from pixels, Aegis AI scans the first 256 KB of the raw file bytes as text looking for:
+    </p>
+    <ul>
+      <li><strong>Generative AI Markers (+32 pts):</strong> <code>midjourney</code>, <code>stable diffusion</code>, <code>sdxl</code>, <code>comfyui</code>, <code>automatic1111</code>, <code>dall-e</code>, <code>firefly</code>, <code>flux</code>, <code>c2pa</code>, <code>generative fill</code>, <code>synthid</code>.</li>
+      <li><strong>Editing / Post-Processing Signatures (+10 pts):</strong> <code>photoshop</code>, <code>gimp</code>, <code>after effects</code>, <code>premiere</code>, <code>ffmpeg</code>, <code>lavf</code>, <code>capcut</code>, <code>faceapp</code>, <code>faceswap</code>.</li>
+      <li><strong>Camera EXIF Presence (+6 pts if missing):</strong> Checks for standard camera/EXIF hints (Canon, Nikon, Sony, iPhone). Note: missing EXIF is <em>common</em> on social-media exports and screenshots, so it is treated as a minor supporting cue only.</li>
+      <li><strong>Diffusion Aspect Hint (+6 pts):</strong> Flags square resolutions &ge; 512&times;512 with no camera EXIF, which match typical generative image outputs.</li>
+    </ul>
+
+    <div class="formula-box">
+      <span class="kw">frameRisk</span> = clamp(<span class="num">18</span> + noisePts + elaVarPts + smoothnessPts + colorCorrPts, max=<span class="num">89</span>)<br/>
+      <span class="kw">finalRisk</span> = clamp(<span class="num">0.6</span> &times; mean(frameRisk) + <span class="num">0.4</span> &times; peak(frameRisk) + metadataPts, max=<span class="num">95</span>)
+    </div>
+
+    <div class="callout warn">
+      <div class="callout-title">Honest Limitation Notice (Academic Integrity)</div>
+      <p>
+        Scores are intentionally capped below 100% and labeled <strong>probabilistic heuristic indicators</strong>—never
+        infallible proof of forgery. Heavy social-media recompression or studio retouching can raise false positives,
+        and advanced deepfakes can defeat pixel statistics. For neural classification, attach the optional PyTorch
+        EfficientNet-ViT / ViT FastAPI service trained on FaceForensics++ or Celeb-DF, and always corroborate with
+        source provenance or reverse image search.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: AUDIO ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 05</span>
+    <h2 class="section-title">Module 3: Audio Authenticity &amp; Voice Spoof Detection</h2>
+
+    <p>
+      <strong>Goal:</strong> Analyze uploaded voice recordings to look for acoustic fingerprints of AI text-to-speech
+      (TTS), voice conversion, or neural vocoders—while keeping <strong>synthetic speech detection completely
+      separate from speaker identity recognition</strong> (verifying <em>whether</em> audio sounds real vs. <em>who</em>
+      is speaking are two different scientific problems).
+    </p>
+
+    <h3>How the Acoustic DSP Pipeline Works (<code>src/utils/audioEngine.ts</code>)</h3>
+    <p>
+      The browser decodes uploaded audio into raw PCM floating-point samples using the Web Audio API (no server upload
+      required). The pure TypeScript DSP engine then computes both visual forensic charts and numeric spoof indicators:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:27%;">Extracted Feature</th>
+          <th style="width:50%;">How It Is Computed &amp; What It Reveals</th>
+          <th style="width:23%;">Spoof Indicator Rule</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Waveform Envelope</strong></td>
+          <td>Downsamples raw audio into 120 peak amplitude buckets across the clip duration. Also computes amplitude coefficient of variation (CV) as a dynamics stability proxy.</td>
+          <td>Stability &gt; 82% (+18 pts) &mdash; overly uniform TTS prosody</td>
+        </tr>
+        <tr>
+          <td><strong>STFT Spectrogram</strong></td>
+          <td>Applies a <strong>Hann window</strong> across 48 time frames (128 samples/frame, 64 frequency bins) using a real-valued DFT. Log-scaled 0&ndash;1 and painted to an interactive heatmap canvas.</td>
+          <td>Visual inspection of horizontal bands &amp; sharp cutoffs</td>
+        </tr>
+        <tr>
+          <td><strong>HF / LF Cutoff Ratio</strong></td>
+          <td>Compares summed spectral magnitude <strong>above 4 kHz</strong> versus <strong>0&ndash;4 kHz</strong>. Many neural vocoders and narrowband clones lose natural upper-frequency breath and sibilance.</td>
+          <td>Ratio &lt; 0.08 at &ge; 16 kHz (+24 pts)</td>
+        </tr>
+        <tr>
+          <td><strong>Spectral Centroid &amp; Roll-off</strong></td>
+          <td>Centroid is the weighted &ldquo;center of brightness&rdquo; in Hz; roll-off is the frequency below which 85% of total frame energy sits.</td>
+          <td>Diagnostic telemetry</td>
+        </tr>
+        <tr>
+          <td><strong>Spectral Flatness</strong></td>
+          <td>Geometric mean divided by arithmetic mean of frame magnitudes. Measures how noise-like vs. pure-tone-like the spectrum is.</td>
+          <td>&gt; 0.42 (+18 pts) or &lt; 0.04 (+16 pts)</td>
+        </tr>
+        <tr>
+          <td><strong>Silence / Pause Ratio</strong></td>
+          <td>Splits clip into 20 ms RMS frames and counts frames below 14% of mean RMS energy (or 0.008). Natural speech has breaths and pauses.</td>
+          <td>&lt; 4% on clips &ge; 2 s (+14 pts)</td>
+        </tr>
+        <tr>
+          <td><strong>Zero-Crossing Rate (ZCR)</strong></td>
+          <td>Counts how often the signal crosses zero amplitude per sample. High ZCR can expose harsh sibilance or phase-noise artifacts.</td>
+          <td>ZCR &gt; 0.22 (+10 pts)</td>
+        </tr>
+        <tr>
+          <td><strong>13-Band MFCC Summary</strong></td>
+          <td>Groups log-magnitude spectral energies into 13 frequency bands and applies a <strong>DCT-II transform</strong> to produce a compact 13-coefficient cepstral summary chart.</td>
+          <td>Cepstral profile chart for forensic review</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <div class="callout-title">Important Telephony Caveat</div>
+      <p>
+        Standard phone calls and messaging apps compress audio aggressively (Opus, MP3, G.711), which naturally cuts
+        off frequencies above 4 kHz—mimicking a neural vocoder cutoff! Therefore, Aegis AI scores are capped at
+        <strong>92/100</strong> with conservative confidence and should be corroborated with out-of-band verification
+        (such as calling back on a known phone number) or neural anti-spoofing via the companion wav2vec 2.0 / XLSR
+        model trained on <strong>ASVspoof 2021</strong> and <strong>WaveFake</strong>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 6: NETWORK ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 06</span>
+    <h2 class="section-title">Module 4: Network Intrusion &amp; Anomaly Detection</h2>
+
+    <p>
+      <strong>Goal:</strong> Analyze <strong>authorized, offline network captures</strong>—either exported flow CSV
+      logs (up to 5,000 rows) or standard binary <code>libpcap</code> packet captures (<code>.pcap</code>, up to
+      25,000 packets)—to detect reconnaissance, denial-of-service floods, lateral movement, and suspected
+      command-and-control (C2) channels. Aegis AI performs <strong>no live packet sniffing</strong> or active scanning.
+    </p>
+
+    <h3>Step-by-Step Traffic Pipeline (<code>src/utils/networkEngine.ts</code>)</h3>
+    <ol>
+      <li><strong>Format Parsing:</strong>
+        <ul>
+          <li><strong>Binary <code>.pcap</code> Parser:</strong> Reads the 24-byte global libpcap header (supporting both big/little-endian microsecond and nanosecond magic numbers), then walks Ethernet (14 B) &rarr; IPv4 headers &rarr; TCP/UDP/ICMP fields safely using bounded <code>DataView</code> checks to extract IPs, ports, byte lengths, and TCP <code>SYN</code> / <code>ACK</code> flags.</li>
+          <li><strong>CSV Flow Parser:</strong> Automatically matches flexible column headers (<code>timestamp</code>, <code>src_ip</code>, <code>dst_ip</code>, <code>dst_port</code>, <code>protocol</code>, <code>packets</code>, <code>bytes</code>, <code>syn_count</code>, <code>ack_count</code>, <code>duration_sec</code>).</li>
+        </ul>
+      </li>
+      <li><strong>4-Tuple Flow Aggregation:</strong> Groups individual packets into logical flows keyed by <code>(srcIp, dstIp, dstPort, protocol)</code> while summing packets, bytes, SYN/ACK counts, and capture duration.</li>
+      <li><strong>Baseline Statistics:</strong> Computes mean and standard deviation of bytes-per-second across all flows to calculate each flow&rsquo;s <strong>Z-score</strong> (how many standard deviations it deviates from normal traffic in that capture), plus counts unique destination ports contacted per source IP.</li>
+      <li><strong>Rule &amp; Anomaly Scoring:</strong> Applies the five intrusion signatures below to compute a 0&ndash;100 anomaly score per flow and builds an 8-bucket time-series timeline plus top suspicious source IPs.</li>
+    </ol>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:26%;">Attack / Anomaly Pattern</th>
+          <th style="width:52%;">Exact Detection Condition in Live Engine</th>
+          <th style="width:22%;">Points Added</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>SYN Flood / Half-Open DoS</strong></td>
+          <td><code>synCount &ge; 40</code> AND <code>synCount / packets &ge; 0.70</code> (many connection requests without completed handshakes).</td>
+          <td>+48 pts</td>
+        </tr>
+        <tr>
+          <td><strong>Port Scan (Reconnaissance)</strong></td>
+          <td>Single source IP contacts <strong>5 or more unique destination ports</strong> within the capture file.</td>
+          <td>+40 pts</td>
+        </tr>
+        <tr>
+          <td><strong>Volume Spike / Potential DoS</strong></td>
+          <td>Flow packet rate <code>&ge; 500 pps</code> OR throughput Z-score <code>&ge; 2.1</code> above capture mean.</td>
+          <td>+34 pts</td>
+        </tr>
+        <tr>
+          <td><strong>Sensitive / C2 Port Access</strong></td>
+          <td>Targets high-risk admin/lateral ports (<code>23, 135, 139, 445, 1433, 3389, 5900, 8081</code>) or common reverse-shell/C2 ports (<code>4444, 5555, 6667, 31337</code>).</td>
+          <td>+26 pts</td>
+        </tr>
+        <tr>
+          <td><strong>Possible Data Exfiltration</strong></td>
+          <td>Transfers <code>&ge; 1 MB</code> in <code>&le; 25 s</code> over any non-standard web port (not port <code>80</code> or <code>443</code>).</td>
+          <td>+24 pts</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="formula-box">
+      <span class="kw">captureRisk</span> = clamp(<span class="num">0.68</span> &times; peakFlowScore + <span class="num">55</span> &times; (flaggedFlows / totalFlows) + <span class="num">5</span> &times; uniqueAttackTypes)
+    </div>
+
+    <p class="muted-small">
+      <strong>Built-in Demo &amp; Companion ML:</strong> Click <em>Run controlled lab CSV</em> on the Network page to test
+      a synthetic 16-row capture containing normal HTTPS/DNS traffic alongside a simulated port scan, SYN flood, and
+      outbound port-4444 burst. For multi-class ML benchmarking, <code>ai_models/network/train.py</code> provides a
+      chronological-split Random Forest &amp; Isolation Forest pipeline designed for CIC-IDS2017 and UNSW-NB15 datasets.
+    </p>
+  </section>
+
+  <!-- ==================== SECTION 7: UNIFIED RISK & INTEL ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 07</span>
+    <h2 class="section-title">Module 5: Unified Risk Scoring, Correlation &amp; Incidents</h2>
+
+    <p>
+      Individual scans tell you whether <em>one</em> file or URL looks risky. Module 5 (<code>src/utils/riskEngine.ts</code>)
+      answers the bigger security-operations question: <strong>&ldquo;How exposed is the organization right now, and are
+      separate alerts actually part of the same attack?&rdquo;</strong>
+    </p>
+
+    <h3>1. Weighted Composite Platform Risk Score (0&ndash;100)</h3>
+    <p>
+      If you took a simple average across all scans, ten harmless emails would hide one critical SYN flood. To prevent
+      serious alerts from being diluted, Aegis AI computes each active module&rsquo;s score using a
+      <strong>65% peak + 35% mean blend</strong>, then combines active modules using configurable weights:
+    </p>
+
+    <div class="formula-box">
+      <span class="cm">// Per active module (phishing, deepfake, audio, network):</span><br/>
+      <span class="kw">moduleScore</span> = <span class="num">0.65</span> &times; max(scores) + <span class="num">0.35</span> &times; mean(scores)<br/><br/>
+      <span class="cm">// Default weights (customizable in Settings): Phishing 28% · Deepfake 24% · Audio 20% · Network 28%</span><br/>
+      <span class="kw">platformRisk</span> = &Sigma;(moduleScore &times; weight) / &Sigma;(activeWeights)
+    </div>
+
+    <p><strong>Severity Thresholds:</strong>&nbsp;&nbsp;
+      <span class="badge b-crit">Critical &ge; 80</span>&nbsp;
+      <span class="badge b-high">High 60–79</span>&nbsp;
+      <span class="badge b-med">Medium 35–59</span>&nbsp;
+      <span class="badge b-low">Low &lt; 35</span>
+    </p>
+
+    <h3>2. Cross-Modal Threat Correlation (Default Window: 72 Hours)</h3>
+    <p>
+      The Threat Intelligence engine examines all scans rated <code>&ge; 50</code> (configurable) and automatically
+      groups related threats occurring within the configured time window into three cluster types:
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:28%;">Correlation Cluster</th>
+          <th style="width:48%;">Trigger Logic</th>
+          <th style="width:24%;">Risk Escalation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Multi-Vector Social Engineering</strong></td>
+          <td>2+ high-risk scans spanning at least 2 of {Phishing, Deepfake, Audio} inside the 72h window (e.g., phishing email + cloned voice call).</td>
+          <td>Mean + up to <strong>+18 pts</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Initial Access &rarr; Network Anomaly</strong></td>
+          <td>High-risk Phishing detection co-occurs with anomalous Network traffic inside the 72h window (possible post-click compromise).</td>
+          <td>Mean + <strong>+12 pts</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Same-Module Detection Burst</strong></td>
+          <td>2+ high-risk detections inside the same module within the 72h window (repeated targeting or ongoing campaign).</td>
+          <td>Peak + up to <strong>+10 pts</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>3. Incident Lifecycle, Analytics, Reports &amp; Audit Trail</h3>
+    <ul>
+      <li><strong>Incident Management:</strong> Escalate any scan or log manual incidents with severity, assignee, investigation notes, and status workflow: <code>open &rarr; investigating &rarr; contained &rarr; resolved &rarr; closed</code>. Closed incidents are locked against accidental client tampering in Firestore rules.</li>
+      <li><strong>Reports Generator:</strong> Produces formatted Markdown reports in four flavors—<em>Executive Posture</em>, <em>Active Incident Response</em>, <em>Multimodal Forensic Digest</em>, and <em>Digital Trust &amp; Governance</em>—incorporating live scores, correlations, top findings, and methodology disclaimers.</li>
+      <li><strong>Immutable Audit Logs:</strong> Every scan, incident update, and report creation records an append-only audit entry scoped to the signed-in analyst.</li>
+    </ul>
+  </section>
+
+  <!-- ==================== SECTION 8: AI ASSISTANT ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 08</span>
+    <h2 class="section-title">Grounded AI Security Assistant (Gemini Helium)</h2>
+
+    <p>
+      The AI Security Assistant gives analysts a conversational way to investigate results—for example asking
+      <em>&ldquo;Which alerts look connected?&rdquo;</em>, <em>&ldquo;Summarize our top risks for management&rdquo;</em>,
+      or <em>&ldquo;What should we contain first?&rdquo;</em>. It runs strictly on the server via
+      <code>POST /api/v1/assistant/chat</code> using the <strong>free-tier <code>gemini-helium</code></strong> model
+      through the official <code>@google/genai</code> Interactions API—meaning <strong>no paid API key is required</strong>.
+    </p>
+
+    <h3>How We Prevent Hallucinations &amp; Protect Secrets</h3>
+    <div class="two-col">
+      <div class="card">
+        <h4>Server-Side Only Key</h4>
+        <p>
+          <code>GEMINI_API_KEY</code> is read exclusively inside <code>server.ts</code> and never appears in the browser
+          bundle, network responses, or any settings form. Requests are validated with Zod and rate-limited to
+          20 requests/minute per IP.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Strict Telemetry Grounding</h4>
+        <p>
+          Each request passes only your current composite risk score, recent scan records (max 30), and incidents
+          (max 20) as JSON context with <code>store: false</code>. The system prompt explicitly forbids inventing
+          URLs, IPs, scores, or detections absent from the payload.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Selectable Thinking Depth</h4>
+        <p>
+          Analysts can toggle between <strong>Standard</strong> (<code>thinking_level: "low"</code>) for fast Q&amp;A
+          and <strong>Deep Thinking</strong> (<code>thinking_level: "high"</code>) for complex multi-vector
+          correlation and incident prioritization.
+        </p>
+      </div>
+      <div class="card">
+        <h4>Structured JSON Output</h4>
+        <p>
+          Responses follow a strict JSON schema returning 5 predictable fields: <code>answer</code>,
+          <code>keyFindings</code>, <code>severityAssessment</code>, <code>mitigations</code>, and
+          <code>limitations</code>—making every answer easy to scan and academically defensible.
+        </p>
+      </div>
+    </div>
+
+    <!-- ==================== SECTION 9: SECURITY, STORAGE & MAP ==================== -->
+    <div class="page-break"></div>
+    <span class="section-num">Section 09</span>
+    <h2 class="section-title">Security Controls, Database Schema &amp; Project Map</h2>
+
+    <h3>Cloud Firestore Collections (Free Tier) &amp; Security Rules</h3>
+    <p>
+      When signed in with Google, data persists in Cloud Firestore with strict per-user isolation enforced by
+      <code>firestore.rules</code> (default-deny catch-all, <code>isValidId()</code>, exact field allow-lists via
+      <code>hasAll</code>/<code>hasOnly</code>, verified email required for writes, server <code>request.time</code>
+      timestamps, immutable audit logs, and terminal lock on closed incidents):
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:22%;">Collection</th>
+          <th style="width:48%;">Stored Data</th>
+          <th style="width:30%;">Access Policy</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>users/{userId}</code></td><td>Display name, email, role, organization, timestamps</td><td>Owner read/write (no role self-escalation)</td></tr>
+        <tr><td><code>admins/{userId}</code></td><td>Trusted admin UID marker</td><td>Client read-only</td></tr>
+        <tr><td><code>scans/{scanId}</code></td><td>Unified detection record for all 4 engines</td><td>Scoped strictly by <code>ownerId</code></td></tr>
+        <tr><td><code>incidents/{incidentId}</code></td><td>Correlated incident, status, assignee, notes, related IDs</td><td>Scoped by <code>ownerId</code>; closed locked</td></tr>
+        <tr><td><code>reports/{reportId}</code></td><td>Saved Markdown posture &amp; forensic reports</td><td>Scoped by <code>ownerId</code></td></tr>
+        <tr><td><code>auditLogs/{logId}</code></td><td>Timestamped analyst actions (scans, edits, exports)</td><td>Append-only; no updates/deletes</td></tr>
+        <tr><td><code>settings/{userId}</code></td><td>Custom risk weights, correlation window, thresholds</td><td>Owner read/write</td></tr>
+      </tbody>
+    </table>
+
+    <h3>Express API &amp; Browser Hardening</h3>
+    <ul>
+      <li><strong>No active link/file execution:</strong> Phishing URLs are defanged text-only; uploaded media, audio, and PCAP files are decoded safely inside bounded in-memory buffers.</li>
+      <li><strong>API protection:</strong> Zod schema validation, per-IP in-memory rate limiting (40/min phishing, 25/min network, 20/min assistant), 4 MB JSON body cap, disabled <code>X-Powered-By</code>, and <code>X-Content-Type-Options: nosniff</code> + <code>Referrer-Policy</code> headers.</li>
+      <li><strong>Automated verification:</strong> All pure detection &amp; risk engines are decoupled from the UI and covered by unit tests (<code>npx --yes tsx --test tests/engines.test.ts</code> — 7/7 passing), TypeScript strict checks (<code>tsc --noEmit</code>), production Vite builds, and dependency audit checks (0 vulnerabilities).</li>
+    </ul>
+
+    <h3>Repository Directory Guide</h3>
+    <table>
+      <thead>
+        <tr>
+          <th style="width:31%;">Path</th>
+          <th style="width:69%;">Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><code>server.ts</code></td><td>Express backend, rate limits, Zod validation, REST API routes, Gemini Helium assistant, and Vite integration</td></tr>
+        <tr><td><code>src/pages/*</code></td><td>13 UI views: Auth, Dashboard, Threat Intel, Incidents, Phishing, Deepfake, Audio, Network, History, Analytics, Reports, AI Assistant, Settings</td></tr>
+        <tr><td><code>src/utils/*Engine.ts</code></td><td>Pure TypeScript detection logic (<code>phishingEngine</code>, <code>deepfakeEngine</code>, <code>audioEngine</code>, <code>networkEngine</code>, <code>riskEngine</code>)</td></tr>
+        <tr><td><code>src/services/*</code></td><td>Firebase client initialization, Firestore CRUD store (<code>dataStore.ts</code>), and typed API client (<code>api.ts</code>)</td></tr>
+        <tr><td><code>backend/app/main.py</code></td><td>Optional companion FastAPI ML microservice entry point for self-hosted PyTorch/scikit-learn models</td></tr>
+        <tr><td><code>ai_models/phishing|network/</code></td><td>Offline Python training scripts (Random Forest, XGBoost, Logistic Regression, Isolation Forest)</td></tr>
+        <tr><td><code>research/REFERENCES.md</code></td><td>Verified open-source repositories, benchmark datasets (PhishTank, FaceForensics++, ASVspoof, CIC-IDS2017, UNSW-NB15), papers, and licenses</td></tr>
+        <tr><td><code>docs/ARCHITECTURE.md</code></td><td>Mermaid system context, entity-relationship, and Level-1 Data Flow Diagrams</td></tr>
+        <tr><td><code>tests/engines.test.ts</code></td><td>Unit test suite verifying phishing, entropy/Levenshtein, deepfake pixels, audio DSP, network flow CSV, and correlation math</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ==================== SECTION 10: VIVA Q&A ==================== -->
+  <section class="page-break">
+    <span class="section-num">Section 10</span>
+    <h2 class="section-title">Viva &amp; Presentation Quick Q&amp;A</h2>
+
+    <p>
+      Use these concise, honest, and technically accurate talking points when demonstrating Aegis AI to supervisors,
+      examiners, or stakeholders:
+    </p>
+
+    <div class="q-card">
+      <div class="q">Q1. Is this just a dashboard with fake numbers, or does it actually detect things?</div>
+      <p class="a">
+        Every scan runs real deterministic analysis on the input you submit—URL lexical/entropy/homoglyph parsing,
+        pixel noise residuals and 8&times;8 block-compression checks, real Web Audio STFT spectrograms and MFCC band
+        summaries, and real binary libpcap/CSV flow parsing. Only the initial seed examples in Lab Preview illustrate
+        multi-vector correlations before you run your own scans.
+      </p>
+    </div>
+
+    <div class="q-card">
+      <div class="q">Q2. Does Gemini detect the phishing URLs or deepfakes directly?</div>
+      <p class="a">
+        No—intentionally not. LLMs can hallucinate or be overly confident on raw media. All detections are performed
+        by separate deterministic engines (with an optional FastAPI PyTorch/scikit-learn service for trained neural
+        models). Gemini Helium is used strictly as a grounded explanation, correlation, and mitigation layer receiving
+        only the structured JSON produced by those engines.
+      </p>
+    </div>
+
+    <div class="q-card">
+      <div class="q">Q3. How accurate are the deepfake and audio scores?</div>
+      <p class="a">
+        In live browser mode, they are probabilistic heuristic indicators—not proof. Heavy JPEG/social-media
+        compression or phone-call audio codecs (like Opus/G.711) can mimic synthetic artifacts, so scores are capped
+        below 100%, confidence stays conservative, and every report explicitly states those limitations. Full benchmark
+        evaluation requires attaching trained EfficientNet-ViT (FaceForensics++/Celeb-DF) and wav2vec 2.0
+        (ASVspoof/WaveFake) models via the optional Python service.
+      </p>
+    </div>
+
+    <div class="q-card">
+      <div class="q">Q4. Why did you keep speaker recognition separate from audio spoof detection?</div>
+      <p class="a">
+        Speaker verification asks <em>&ldquo;Who is speaking?&rdquo;</em>, while anti-spoofing asks
+        <em>&ldquo;Is this natural human speech or generated by a vocoder/TTS system?&rdquo;</em> A good voice clone
+        can fool speaker recognition, so combining them blurs false positives and weakens forensic reliability.
+      </p>
+    </div>
+
+    <div class="q-card">
+      <div class="q">Q5. What makes the platform safe to use when inspecting real malware links or captures?</div>
+      <p class="a">
+        Phishing URLs are defanged and inspected purely as strings—never fetched or opened. Uploaded images, videos,
+        audio, and PCAP captures are parsed offline in bounded memory buffers without execution or live network
+        sniffing. Server-side API keys stay strictly inside Express with Zod validation, rate limiting, and per-user
+        Firestore security rules.
+      </p>
+    </div>
+
+    <div class="q-card">
+      <div class="q">Q6. How could this project be extended after graduation?</div>
+      <p class="a">
+        Train and benchmark the companion Python scripts (<code>ai_models/</code>) on PhishTank, FaceForensics++,
+        ASVspoof 2021, and CIC-IDS2017/UNSW-NB15 using strict chronological/identity-disjoint splits; deploy
+        <code>backend/app/main.py</code> via Docker on Cloud Run or a GPU host; set <code>ML_SERVICE_URL</code> to
+        switch seamlessly from heuristic triage to ensemble ML inference; and integrate live threat feeds like URLhaus
+        and OpenPhish.
+      </p>
+    </div>
+
+    <div class="callout green" style="margin-top:16px;">
+      <div class="callout-title">Key Verified Open-Source References (See <code>research/REFERENCES.md</code>)</div>
+      <p>
+        <strong>Phishing:</strong> PhishTank (Cisco Talos), OpenPhish, URLhaus (abuse.ch) &nbsp;&bull;&nbsp;
+        <strong>Deepfake:</strong> FaceForensics++ (ICCV 2019), DFDC, Celeb-DF (CVPR 2020), DeepfakeBench (NeurIPS 2023) &nbsp;&bull;&nbsp;
+        <strong>Audio:</strong> ASVspoof 2021 (ODC-By), WaveFake (MIT / CC BY-SA 4.0), SSL Anti-spoofing (wav2vec 2.0 / XLSR) &nbsp;&bull;&nbsp;
+        <strong>Network:</strong> CIC-IDS2017, CSE-CIC-IDS2018, UNSW-NB15, Zeek (BSD), Scapy (GPLv2) &nbsp;&bull;&nbsp;
+        <strong>Stack:</strong> React, TypeScript, Express, Firebase Firestore, Gemini Helium, PyTorch, FastAPI, scikit-learn, librosa, OpenCV.
+      </p>
+    </div>
+  </section>
+
+</body>
+</html>
